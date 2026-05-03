@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pindrops - Handmade with Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">
+      <svg viewBox="0 0 200 200" width="80" height="80">
+        <!-- Pindrops Logo SVG Recreation -->
+        <g transform="translate(100,100)">
+          <!-- Petals -->
+          <g class="petal-group">
+            <ellipse cx="0" cy="-38" rx="14" ry="22" fill="#D89A9A" opacity="0.85" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-38" rx="14" ry="22" fill="#D89A9A" opacity="0.85" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-38" rx="14" ry="22" fill="#D89A9A" opacity="0.85" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-38" rx="14" ry="22" fill="#D89A9A" opacity="0.85" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-38" rx="14" ry="22" fill="#D89A9A" opacity="0.85" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-38" rx="14" ry="22" fill="#D89A9A" opacity="0.85" transform="rotate(300)"/>
+          </g>
+          <!-- Swirl overlay petals -->
+          <g class="swirl-group" fill="none" stroke="#8FBF8F" stroke-width="1.5" opacity="0.8">
+            <path d="M0,-50 Q20,-30 0,-10 Q-20,-30 0,-50" transform="rotate(0)"/>
+            <path d="M0,-50 Q20,-30 0,-10 Q-20,-30 0,-50" transform="rotate(60)"/>
+            <path d="M0,-50 Q20,-30 0,-10 Q-20,-30 0,-50" transform="rotate(120)"/>
+            <path d="M0,-50 Q20,-30 0,-10 Q-20,-30 0,-50" transform="rotate(180)"/>
+            <path d="M0,-50 Q20,-30 0,-10 Q-20,-30 0,-50" transform="rotate(240)"/>
+            <path d="M0,-50 Q20,-30 0,-10 Q-20,-30 0,-50" transform="rotate(300)"/>
+          </g>
+          <!-- Center dot -->
+          <circle cx="0" cy="0" r="5" fill="#8FBF8F"/>
+          <!-- Decorative dots -->
+          <circle cx="-55" cy="-20" r="7" fill="#CFE8CF" opacity="0.7"/>
+          <circle cx="55" cy="-20" r="7" fill="#CFE8CF" opacity="0.7"/>
+          <circle cx="0" cy="60" r="7" fill="#CFE8CF" opacity="0.7"/>
+          <circle cx="-50" cy="30" r="5" fill="#CFE8CF" opacity="0.5"/>
+          <circle cx="50" cy="30" r="5" fill="#CFE8CF" opacity="0.5"/>
+        </g>
+      </svg>
+    </div>
+    <p class="loader-text">pindrops</p>
+    <div class="loader-dots"><span></span><span></span><span></span></div>
+  </div>
+</div>
+
+<!-- 3D Particle Canvas -->
+<canvas id="bgCanvas"></canvas>
+
+<!-- Floating Decorations -->
+<div class="floating-deco" id="floatingDeco"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo" onclick="showSection('home')">
+      <svg viewBox="0 0 160 60" width="120" height="45">
+        <g transform="translate(28,30)">
+          <g>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#D89A9A" opacity="0.85" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#D89A9A" opacity="0.85" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#D89A9A" opacity="0.85" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#D89A9A" opacity="0.85" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#D89A9A" opacity="0.85" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#D89A9A" opacity="0.85" transform="rotate(300)"/>
+          </g>
+          <g fill="none" stroke="#8FBF8F" stroke-width="0.8" opacity="0.8">
+            <path d="M0,-19 Q7,-11 0,-4 Q-7,-11 0,-19" transform="rotate(0)"/>
+            <path d="M0,-19 Q7,-11 0,-4 Q-7,-11 0,-19" transform="rotate(60)"/>
+            <path d="M0,-19 Q7,-11 0,-4 Q-7,-11 0,-19" transform="rotate(120)"/>
+            <path d="M0,-19 Q7,-11 0,-4 Q-7,-11 0,-19" transform="rotate(180)"/>
+            <path d="M0,-19 Q7,-11 0,-4 Q-7,-11 0,-19" transform="rotate(240)"/>
+            <path d="M0,-19 Q7,-11 0,-4 Q-7,-11 0,-19" transform="rotate(300)"/>
+          </g>
+          <circle cx="0" cy="0" r="2" fill="#8FBF8F"/>
+          <circle cx="-20" cy="-7" r="3" fill="#CFE8CF" opacity="0.7"/>
+          <circle cx="20" cy="-7" r="3" fill="#CFE8CF" opacity="0.7"/>
+          <circle cx="0" cy="21" r="3" fill="#CFE8CF" opacity="0.7"/>
+        </g>
+        <text x="55" y="37" font-family="Quicksand" font-weight="700" font-size="22" fill="#C98989" letter-spacing="1">pindrops</text>
+      </svg>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showSection('home')" class="nav-link active">Home</a>
+      <a href="#" onclick="showSection('catalog')" class="nav-link">Katalog</a>
+      <a href="#" onclick="showSection('about')" class="nav-link">About</a>
+      <a href="#" onclick="showSection('contact')" class="nav-link">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-icon-btn" onclick="showSection('cart')" title="Keranjang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-icon-btn" onclick="showSection('profile')" title="Profil" id="profileNavBtn" style="display:none">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="btn-nav-login" onclick="showSection('login')" id="loginNavBtn">Login</button>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HOME SECTION ===== -->
+<section id="home" class="section active">
+  <!-- Hero with immersive background -->
+  <div class="hero-section-bg">
+    <div class="hero-petals" id="heroPetals"></div>
+    <div class="hero">
+      <div class="hero-bg-shapes">
+        <div class="hero-shape s1"></div>
+        <div class="hero-shape s2"></div>
+        <div class="hero-shape s3"></div>
+        <div class="hero-shape s4"></div>
+        <div class="hero-shape s5"></div>
+        <div class="hero-shape s6"></div>
+      </div>
+    <div class="hero-content">
+      <div class="hero-badge">✨ Handmade with Love</div>
+      <h1 class="hero-title">Aksesori Cantik<br><span class="hero-highlight">untuk Hari Spesialmu</span></h1>
+      <p class="hero-sub">Koleksi jepit rambut, gantungan kunci, dan bunga kawat bulu yang dibuat dengan tangan penuh cinta — unik, aesthetic, dan hanya untukmu 🌸</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showSection('catalog')">Shop Now ✨</button>
+        <button class="btn-outline" onclick="showSection('about')">Tentang Kami</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Produk Terjual</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">200+</span><span class="stat-label">Pelanggan Happy</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-3d-scene">
+        <!-- Floating 3D product cards -->
+        <div class="card-3d card-3d-1">
+          <div class="card-3d-inner">
+            <div class="card-3d-img" style="background:linear-gradient(135deg,#FFE4E4,#FECACA)">🎀</div>
+            <div class="card-3d-label">Jepit Bunga</div>
+            <div class="card-3d-price">Rp 25.000</div>
+          </div>
+        </div>
+        <div class="card-3d card-3d-2">
+          <div class="card-3d-inner">
+            <div class="card-3d-img" style="background:linear-gradient(135deg,#F4E4FF,#DDD6FE)">💐</div>
+            <div class="card-3d-label">Bunga Kawat</div>
+            <div class="card-3d-price">Rp 65.000</div>
+          </div>
+        </div>
+        <div class="card-3d card-3d-3">
+          <div class="card-3d-inner">
+            <div class="card-3d-img" style="background:linear-gradient(135deg,#FFF0E4,#FED7AA)">🌺</div>
+            <div class="card-3d-label">Ganci Floral</div>
+            <div class="card-3d-price">Rp 35.000</div>
+          </div>
+        </div>
+        <!-- Center flower SVG -->
+        <div class="hero-flower-ring">
+          <svg viewBox="0 0 400 400" width="320" height="320" class="hero-svg">
+            <defs>
+              <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+                <stop offset="60%" stop-color="#CFE8CF" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#D89A9A" stop-opacity="0.2"/>
+              </radialGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <circle cx="200" cy="200" r="175" fill="url(#bgGrad)"/>
+            <circle cx="200" cy="200" r="170" fill="none" stroke="rgba(216,154,154,0.15)" stroke-width="1" stroke-dasharray="8 6"/>
+            <circle cx="200" cy="200" r="130" fill="none" stroke="rgba(143,191,143,0.12)" stroke-width="1" stroke-dasharray="4 8"/>
+            <g transform="translate(200,200)" class="spin-slow" filter="url(#glow)">
+              <g>
+                <ellipse cx="0" cy="-65" rx="26" ry="42" fill="#D89A9A" opacity="0.8" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-65" rx="26" ry="42" fill="#D89A9A" opacity="0.8" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-65" rx="26" ry="42" fill="#D89A9A" opacity="0.8" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-65" rx="26" ry="42" fill="#D89A9A" opacity="0.8" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-65" rx="26" ry="42" fill="#D89A9A" opacity="0.8" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-65" rx="26" ry="42" fill="#D89A9A" opacity="0.8" transform="rotate(300)"/>
+              </g>
+              <g fill="none" stroke="#8FBF8F" stroke-width="2" opacity="0.7">
+                <path d="M0,-85 Q28,-52 0,-18 Q-28,-52 0,-85" transform="rotate(0)"/>
+                <path d="M0,-85 Q28,-52 0,-18 Q-28,-52 0,-85" transform="rotate(60)"/>
+                <path d="M0,-85 Q28,-52 0,-18 Q-28,-52 0,-85" transform="rotate(120)"/>
+                <path d="M0,-85 Q28,-52 0,-18 Q-28,-52 0,-85" transform="rotate(180)"/>
+                <path d="M0,-85 Q28,-52 0,-18 Q-28,-52 0,-85" transform="rotate(240)"/>
+                <path d="M0,-85 Q28,-52 0,-18 Q-28,-52 0,-85" transform="rotate(300)"/>
+              </g>
+              <circle cx="0" cy="0" r="14" fill="#8FBF8F" filter="url(#glow)"/>
+              <circle cx="0" cy="0" r="8" fill="#F5F5F5"/>
+            </g>
+            <g class="orbit1">
+              <g transform="translate(330,140)">
+                <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#C98989" opacity="0.65" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#C98989" opacity="0.65" transform="rotate(60)"/>
+                <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#C98989" opacity="0.65" transform="rotate(120)"/>
+                <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#C98989" opacity="0.65" transform="rotate(180)"/>
+                <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#C98989" opacity="0.65" transform="rotate(240)"/>
+                <ellipse cx="0" cy="-18" rx="8" ry="13" fill="#C98989" opacity="0.65" transform="rotate(300)"/>
+                <circle cx="0" cy="0" r="4" fill="#8FBF8F"/>
+              </g>
+            </g>
+            <g class="orbit2">
+              <g transform="translate(75,305)">
+                <ellipse cx="0" cy="-15" rx="6" ry="10" fill="#D89A9A" opacity="0.55" transform="rotate(0)"/>
+                <ellipse cx="0" cy="-15" rx="6" ry="10" fill="#D89A9A" opacity="0.55" transform="rotate(72)"/>
+                <ellipse cx="0" cy="-15" rx="6" ry="10" fill="#D89A9A" opacity="0.55" transform="rotate(144)"/>
+                <ellipse cx="0" cy="-15" rx="6" ry="10" fill="#D89A9A" opacity="0.55" transform="rotate(216)"/>
+                <ellipse cx="0" cy="-15" rx="6" ry="10" fill="#D89A9A" opacity="0.55" transform="rotate(288)"/>
+                <circle cx="0" cy="0" r="3" fill="#8FBF8F"/>
+              </g>
+            </g>
+            <circle cx="110" cy="75" r="9" fill="#CFE8CF" opacity="0.85" class="float1"/>
+            <circle cx="315" cy="285" r="11" fill="#CFE8CF" opacity="0.7" class="float2"/>
+            <circle cx="65" cy="210" r="7" fill="#D89A9A" opacity="0.5" class="float3"/>
+            <circle cx="345" cy="185" r="6" fill="#C98989" opacity="0.45" class="float1"/>
+            <text x="88" y="155" font-size="18" class="sparkle1" opacity="0.7">✦</text>
+            <text x="285" y="88" font-size="13" class="sparkle2" opacity="0.6">✦</text>
+            <text x="330" y="330" font-size="15" class="sparkle3" opacity="0.5">✦</text>
+            <text x="55" y="325" font-size="11" class="sparkle1" opacity="0.45">✦</text>
+          </svg>
+        </div>
+        <!-- Floating status badges -->
+        <div class="hero-badge-float badge-f1">⭐ 4.9 Rating</div>
+        <div class="hero-badge-float badge-f2">🌸 Handmade</div>
+        <div class="hero-badge-float badge-f3">💌 500+ Sold</div>
+      </div>
+    </div>
+  </div><!-- end .hero -->
+  </div><!-- end .hero-section-bg -->
+
+  <!-- Popular Products -->
+  <div class="section-block">
+    <div class="section-header">
+      <div class="section-tag">🌸 Favorit Pelanggan</div>
+      <h2 class="section-title">Produk Populer</h2>
+      <p class="section-sub">Yang paling banyak dicintai ~</p>
+    </div>
+    <div class="products-grid" id="popularGrid"></div>
+    <div style="text-align:center;margin-top:2rem">
+      <button class="btn-primary" onclick="showSection('catalog')">Lihat Semua Produk →</button>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section-block testi-block">
+    <div class="section-header">
+      <div class="section-tag">💬 Kata Mereka</div>
+      <h2 class="section-title">Review Pelanggan</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Jepit rambutnya super cantik dan kualitasnya bagus banget! Udah beli 3x dan selalu puas 🌸"</p>
+        <div class="testi-user"><div class="testi-avatar">A</div><div><strong>Aulia R.</strong><span>Jakarta</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Ganci-nya lucu banget! Packagingnya juga aesthetic, cocok buat hadiah. Recommended!"</p>
+        <div class="testi-user"><div class="testi-avatar">S</div><div><strong>Sinta M.</strong><span>Bandung</span></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Bunga kawat bulunya keren banget, ditaruh di meja jadi aesthetic langsung. Fast respon juga!"</p>
+        <div class="testi-user"><div class="testi-avatar">D</div><div><strong>Devi K.</strong><span>Yogyakarta</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Chat CTA -->
+  <div class="section-block ai-cta-block">
+    <div class="ai-cta-card">
+      <div class="ai-cta-icon">🤖✨</div>
+      <h3>Bingung Pilih Produk?</h3>
+      <p>Tanya AI Assistant kami! Kami bantu kamu menemukan produk yang paling cocok dengan selera kamu.</p>
+      <button class="btn-primary" onclick="openAIChat()">Chat dengan AI 💬</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATALOG SECTION ===== -->
+<section id="catalog" class="section">
+  <div class="page-header">
+    <div class="section-tag">🛍️ Koleksi Kami</div>
+    <h2 class="section-title">Katalog Produk</h2>
+    <p class="section-sub">Semua dibuat dengan tangan, penuh cinta 💕</p>
+  </div>
+  <div class="catalog-toolbar">
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Cari produk..." oninput="filterProducts()">
+    </div>
+    <div class="filter-chips">
+      <button class="chip active" onclick="setFilter('all', this)">Semua</button>
+      <button class="chip" onclick="setFilter('jepit', this)">Jepit Rambut</button>
+      <button class="chip" onclick="setFilter('ganci', this)">Gantungan Kunci</button>
+      <button class="chip" onclick="setFilter('bunga', this)">Bunga Kawat</button>
+    </div>
+  </div>
+  <div class="products-grid" id="catalogGrid"></div>
+</section>
+
+<!-- ===== PRODUCT DETAIL ===== -->
+<section id="productDetail" class="section">
+  <div class="back-btn-wrap">
+    <button class="back-btn" onclick="showSection('catalog')">← Kembali ke Katalog</button>
+  </div>
+  <div class="product-detail-wrap" id="productDetailContent"></div>
+</section>
+
+<!-- ===== CART SECTION ===== -->
+<section id="cart" class="section">
+  <div class="page-header">
+    <div class="section-tag">🛒</div>
+    <h2 class="section-title">Keranjang Belanja</h2>
+  </div>
+  <div class="cart-wrap">
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+  </div>
+</section>
+
+<!-- ===== LOGIN SECTION ===== -->
+<section id="login" class="section">
+  <div class="auth-wrap">
+    <div class="auth-deco"></div>
+    <div class="auth-card" id="loginCard">
+      <div class="auth-logo">🌸</div>
+      <h2>Selamat Datang!</h2>
+      <p class="auth-sub">Login ke akun Pindrops kamu</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="nama@email.com" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••" class="form-input">
+      </div>
+      <button class="btn-primary full-w" onclick="doLogin()">Login ✨</button>
+      <p class="auth-switch">Belum punya akun? <a href="#" onclick="switchAuth('register')">Daftar sekarang</a></p>
+    </div>
+    <div class="auth-card" id="registerCard" style="display:none">
+      <div class="auth-logo">🌷</div>
+      <h2>Buat Akun Baru</h2>
+      <p class="auth-sub">Bergabung dengan komunitas Pindrops!</p>
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="regName" placeholder="Nama kamu" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="nama@email.com" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPass" placeholder="Min. 6 karakter" class="form-input">
+      </div>
+      <button class="btn-primary full-w" onclick="doRegister()">Daftar 🌸</button>
+      <p class="auth-switch">Sudah punya akun? <a href="#" onclick="switchAuth('login')">Login di sini</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFILE SECTION ===== -->
+<section id="profile" class="section">
+  <div class="profile-wrap" id="profileContent"></div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="section">
+  <div class="page-header">
+    <div class="section-tag">🌿 Tentang Kami</div>
+    <h2 class="section-title">Cerita Pindrops</h2>
+  </div>
+  <div class="about-wrap">
+    <div class="about-visual">
+      <svg viewBox="0 0 300 300" width="260" height="260">
+        <circle cx="150" cy="150" r="140" fill="#CFE8CF" opacity="0.3"/>
+        <g transform="translate(150,150)">
+          <g>
+            <ellipse cx="0" cy="-70" rx="28" ry="45" fill="#D89A9A" opacity="0.7" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-70" rx="28" ry="45" fill="#D89A9A" opacity="0.7" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-70" rx="28" ry="45" fill="#D89A9A" opacity="0.7" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-70" rx="28" ry="45" fill="#D89A9A" opacity="0.7" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-70" rx="28" ry="45" fill="#D89A9A" opacity="0.7" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-70" rx="28" ry="45" fill="#D89A9A" opacity="0.7" transform="rotate(300)"/>
+          </g>
+          <g fill="none" stroke="#8FBF8F" stroke-width="2.5" opacity="0.65">
+            <path d="M0,-90 Q30,-56 0,-20 Q-30,-56 0,-90" transform="rotate(0)"/>
+            <path d="M0,-90 Q30,-56 0,-20 Q-30,-56 0,-90" transform="rotate(60)"/>
+            <path d="M0,-90 Q30,-56 0,-20 Q-30,-56 0,-90" transform="rotate(120)"/>
+            <path d="M0,-90 Q30,-56 0,-20 Q-30,-56 0,-90" transform="rotate(180)"/>
+            <path d="M0,-90 Q30,-56 0,-20 Q-30,-56 0,-90" transform="rotate(240)"/>
+            <path d="M0,-90 Q30,-56 0,-20 Q-30,-56 0,-90" transform="rotate(300)"/>
+          </g>
+          <circle cx="0" cy="0" r="14" fill="#8FBF8F"/>
+          <circle cx="0" cy="0" r="8" fill="#F5F5F5"/>
+        </g>
+        <circle cx="50" cy="60" r="10" fill="#CFE8CF" opacity="0.8"/>
+        <circle cx="250" cy="80" r="8" fill="#CFE8CF" opacity="0.6"/>
+        <circle cx="240" cy="230" r="12" fill="#D89A9A" opacity="0.3"/>
+        <circle cx="60" cy="240" r="8" fill="#D89A9A" opacity="0.3"/>
+      </svg>
+    </div>
+    <div class="about-text">
+      <h3>Kami adalah Pindrops 🌸</h3>
+      <p>Pindrops lahir dari kecintaan kami pada kerajinan tangan yang cantik dan bermakna. Setiap produk kami buat dengan penuh perhatian, detail, dan cinta — mulai dari jepit rambut yang unik, gantungan kunci lucu, hingga bunga kawat bulu yang memukau.</p>
+      <p>Kami percaya bahwa aksesori handmade bukan sekadar hiasan — tapi juga cara mengekspresikan diri yang autentik dan personal. Setiap piece yang kami buat adalah karya seni mini yang siap menemani harimu!</p>
+      <div class="about-values">
+        <div class="value-item"><span>🌸</span><div><strong>Handmade</strong><p>Dibuat tangan, bukan mesin</p></div></div>
+        <div class="value-item"><span>💚</span><div><strong>Eco Friendly</strong><p>Bahan ramah lingkungan</p></div></div>
+        <div class="value-item"><span>✨</span><div><strong>Unik</strong><p>Setiap produk satu-satunya</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact" class="section">
+  <div class="page-header">
+    <div class="section-tag">💌 Hubungi Kami</div>
+    <h2 class="section-title">Let's Connect!</h2>
+    <p class="section-sub">Kami senang mendengar dari kamu 🌷</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><strong>Lokasi</strong><p>Purwokerto, Jawa Tengah</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div><strong>Instagram</strong><p>@pindrops.id</p></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div><strong>WhatsApp</strong><p>+62 857-2571-5255</p></div>
+      </div>
+      <a href="https://wa.me/6285725715255" target="_blank" class="btn-wa">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat via WhatsApp
+      </a>
+    </div>
+    <div class="contact-form-card">
+      <h3>Kirim Pesan</h3>
+      <div class="form-group">
+        <label>Nama</label>
+        <input type="text" id="contactName" placeholder="Nama kamu" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="contactEmail" placeholder="email@kamu.com" class="form-input">
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea id="contactMsg" placeholder="Tulis pesanmu di sini..." class="form-input" rows="4"></textarea>
+      </div>
+      <button class="btn-primary full-w" onclick="sendContact()">Kirim Pesan 💌</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 160 60" width="110" height="40">
+        <g transform="translate(28,30)">
+          <g>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#F5F5F5" opacity="0.8" transform="rotate(0)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#F5F5F5" opacity="0.8" transform="rotate(60)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#F5F5F5" opacity="0.8" transform="rotate(120)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#F5F5F5" opacity="0.8" transform="rotate(180)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#F5F5F5" opacity="0.8" transform="rotate(240)"/>
+            <ellipse cx="0" cy="-14" rx="5.5" ry="8" fill="#F5F5F5" opacity="0.8" transform="rotate(300)"/>
+          </g>
+          <circle cx="0" cy="0" r="3" fill="#CFE8CF"/>
+          <circle cx="-20" cy="-7" r="3" fill="#CFE8CF" opacity="0.5"/>
+          <circle cx="20" cy="-7" r="3" fill="#CFE8CF" opacity="0.5"/>
+        </g>
+        <text x="55" y="37" font-family="Quicksand" font-weight="700" font-size="22" fill="#F5F5F5" letter-spacing="1">pindrops</text>
+      </svg>
+      <p>Handmade with love 🌸<br>Setiap produk adalah karya unik</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigasi</h4>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('catalog')">Katalog</a>
+      <a href="#" onclick="showSection('about')">About</a>
+      <a href="#" onclick="showSection('contact')">Contact</a>
+    </div>
+    <div class="footer-links">
+      <h4>Produk</h4>
+      <a href="#" onclick="setFilter('jepit',null);showSection('catalog')">Jepit Rambut</a>
+      <a href="#" onclick="setFilter('ganci',null);showSection('catalog')">Gantungan Kunci</a>
+      <a href="#" onclick="setFilter('bunga',null);showSection('catalog')">Bunga Kawat</a>
+    </div>
+    <div class="footer-social">
+      <h4>Temukan Kami</h4>
+      <a href="https://wa.me/6285725715255" target="_blank" class="social-link wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="#" class="social-link ig">📸 Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Pindrops. Made with 🌸 in Purwokerto.</p>
+  </div>
+</footer>
+
+<!-- AI Chat Widget -->
+<div class="ai-chat-widget" id="aiChatWidget" style="display:none">
+  <div class="ai-chat-header">
+    <div class="ai-chat-avatar">🤖</div>
+    <div><strong>Pindrops AI</strong><small>Online • siap bantu kamu!</small></div>
+    <button class="ai-close" onclick="closeAIChat()">×</button>
+  </div>
+  <div class="ai-chat-messages" id="aiMessages">
+    <div class="ai-msg bot">
+      <div class="ai-bubble">Haii! 🌸 Aku AI Assistant Pindrops~ Aku bisa bantu kamu pilih produk yang cocok! Cerita dong, kamu lagi cari apa? 💕</div>
+    </div>
+  </div>
+  <div class="ai-chat-suggestions" id="aiSuggestions">
+    <button onclick="sendAIMsg('Rekomendasikan jepit rambut untuk rambut panjang')">Jepit rambut 💇‍♀️</button>
+    <button onclick="sendAIMsg('Rekomendasikan gantungan kunci lucu')">Gantungan kunci 🗝️</button>
+    <button onclick="sendAIMsg('Rekomendasikan bunga kawat untuk dekorasi')">Bunga kawat 🌸</button>
+    <button onclick="sendAIMsg('Apa produk paling populer?')">Terpopuler ⭐</button>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="aiInput" placeholder="Ketik pesanmu..." onkeypress="if(event.key==='Enter')sendAIFromInput()">
+    <button onclick="sendAIFromInput()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- AI Chat Toggle Button -->
+<button class="ai-float-btn" id="aiFloatBtn" onclick="openAIChat()">
+  <span>🤖</span>
+  <span class="ai-float-label">AI Chat</span>
+</button>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
